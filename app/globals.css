@@ -1031,6 +1031,30 @@
       }
     }
   }
+  /* Barra de progreso de lectura: línea verde fija arriba que se llena con
+     el scroll de la página. Sin soporte, no se muestra. */
+  .scroll-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left center;
+      pointer-events: none;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes progress {
+    from {
+      scale: 0 1;
+    }
+  }
   @keyframes reveal {
     from {
       opacity: 0;

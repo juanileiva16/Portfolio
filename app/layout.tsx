@@ -67,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
+        <div className="scroll-progress" aria-hidden="true" />
         <TopoSpotlight />
         {children}
       </body>
