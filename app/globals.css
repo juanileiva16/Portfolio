@@ -668,6 +668,28 @@
     line-height: 1.6;
     color: var(--text);
   }
+  /* Al pasar el cursor, el tag se enciende en verde con un tinte de fondo. */
+  @media (hover: hover) {
+    .tags li:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tags li {
+      transition:
+        border-color 0.15s ease,
+        color 0.15s ease,
+        background-color 0.15s ease,
+        translate 0.15s ease;
+    }
+    @media (hover: hover) {
+      .tags li:hover {
+        translate: 0 -2px;
+      }
+    }
+  }
 
   .fields > div {
     margin-top: 1.25rem;
